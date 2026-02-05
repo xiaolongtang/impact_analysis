@@ -1,0 +1,28 @@
+intents:
+  - id: impact_analysis_data_model
+    match_phrases:
+      - "impact analysis"
+      - "影响分析"
+      - "影响范围"
+      - "血缘"
+      - "lineage"
+    slots:
+      - name: field_name
+        type: string
+        required: true
+        ui:
+          component: x-input
+          label: "Data Model fieldName"
+          placeholder: "例如：customer_id"
+      - name: model_id
+        type: string
+        required: true
+        ui:
+          component: x-select
+          label: "请选择具体 Data Model"
+          options_source: "neo4j:data_model_by_field_name"
+    action:
+      type: neo4j_impact_analysis
+      max_depth_default: 4
+    summary:
+      llm: true
